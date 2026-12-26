@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mocha: #68182B;
+  --color-champagne: #C99B42;
+  --color-amber: #C99B42;
+  --color-espresso: #171310;
+  --color-cream: #F3E8D9;
+  --color-beige: #F3E8D9;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-playfair: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-engraved: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg-espresso: #171310;
+  --bg-mocha: #68182B;
+  --text-cream: #171310;
+  --accent-champagne: #C99B42;
+  --accent-amber: #C99B42;
+  --text-beige: #171310;
+}
+
+html {
+  scroll-behavior: auto;
+  background-color: #F3E8D9;
+  color: #171310;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #F3E8D9;
+  color: #171310;
+  overflow-x: clip;
+  margin: 0;
+}
+
+#root::after {
+  content: "";
+  position: fixed;
+  inset: -4%;
+  z-index: 45;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: screen;
+  will-change: transform;
+  animation: gold-wave-drift 64s ease-in-out infinite alternate;
+  background-image:
+    linear-gradient(rgba(23, 19, 16, 0.35), rgba(23, 19, 16, 0.35)),
+    url("/images/gold-wave-background.jpeg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+@keyframes gold-wave-drift {
+  from {
+    transform: translate3d(-1.5%, 0, 0);
+  }
+  to {
+    transform: translate3d(1.5%, 0, 0);
+  }
+}
+
+/* Editorial Film Grain Subtle Texture */
+.film-grain {
+  background-image: radial-gradient(rgba(201, 155, 66, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Warm Editorial Vignette */
+.warm-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 30%,
+    rgba(23, 19, 16, 0.55) 75%,
+    rgba(23, 19, 16, 0.92) 100%
+  );
+}
+
+/* Gold Shine Sweep on Primary Buttons */
+.btn-gold-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(201, 155, 66, 0.35) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-gold-shine:hover::after {
+  left: 145%;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F3E8D9;
+}
+::-webkit-scrollbar-thumb {
+  background: #F3E8D9;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #68182B;
+}
+
+/* Editorial Clip-Path Helpers */
+.clip-reveal-initial {
+  clip-path: inset(12% 0% 12% 0%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
